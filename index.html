@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiplayer - PeerJS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.js"></script>
+  </head>
+  <body>
+    <div class="p-16 flex flex-col gap-y-4 max-w-160">
+      <div class="text-3xl">PeerJS Demo</div>
+      <div class="p-4 bg-gray-800 flex flex-col gap-y-4 rounded-md">
+        <div class="text-xl text-white">Your Peer ID</div>
+        <div class="your-peer-id p-2 bg-gray-50 rounded-md min-h-8"></div>
+      </div>
+      <div
+        class="share-url-card p-4 bg-gray-800 flex flex-col gap-y-4 rounded-md"
+      >
+        <div class="text-xl text-white">Share this URL</div>
+        <div
+          class="share-url p-2 bg-gray-50 rounded-md min-h-8 text-nowrap overflow-x-scroll"
+        ></div>
+      </div>
+      <div class="p-4 bg-gray-800 flex flex-col gap-y-4 rounded-md">
+        <div class="text-xl text-white">Connected to</div>
+        <div
+          class="connected-to p-2 bg-gray-50 rounded-md min-h-8 text-nowrap overflow-x-scroll"
+        ></div>
+      </div>
+      <div class="p-4 bg-gray-800 flex flex-col gap-y-4 rounded-md">
+        <div class="text-xl text-white">Most Recent Message Received</div>
+        <div
+          class="recent-message p-2 bg-gray-50 rounded-md min-h-8 text-nowrap overflow-x-scroll"
+        ></div>
+      </div>
+      <div class="p-4 bg-gray-800 flex flex-col gap-y-4 rounded-md">
+        <div class="text-xl text-white">Send Message</div>
+        <div class="flex gap-x-2">
+          <input
+            class="send-message p-2 bg-gray-50 rounded-md w-full"
+            type="text"
+          />
+          <div
+            class="send-button px-2 py-1 flex justify-center items-center rounded-md bg-white cursor-pointer hover:bg-orange-300"
+          >
+            Send
+          </div>
+        </div>
+      </div>
+      <!-- <div class="p-4 bg-gray-800 flex flex-col gap-y-4 rounded-md">
+        <div class="text-xl text-white">Title</div>
+        <div class="list-of-connections p-2 bg-gray-50 rounded-md min-h-8">
+          content
+        </div>
+      </div> -->
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
