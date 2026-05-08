@@ -17,37 +17,44 @@ function main() {
   const peer = new Peer();
 
   peer.on("open", (id) => {
+    console.log("peer.on('open')");
     yourPeerIdElement.innerHTML = id;
     shareUrl.innerHTML = `${baseUrl}?pid=${id}`;
+
+    const pid = new URL(window.location.href).searchParams.get("pid");
+    if (pid) {
+      console.log(`pid: ${pid}`);
+      shareUrlCard.style.display = "none";
+      const conn = peer.connect(pid);
+      conn.on("open", () => {
+        console.log("conn.on('open')");
+        openConnection = conn;
+        connectedTo.innerHTML = conn.peer;
+        // connectedTo.classList.remove("bg-gray-800");
+        // connectedTo.classList.add("bg-green-200");
+      });
+      conn.on("data", (data) => {
+        recentMessage.innerHTML = data;
+      });
+      peer.on("error", function (err) {
+        console.log(err);
+      });
+    }
   });
 
   peer.on("connection", (conn) => {
+    console.log("peer.on('connection')");
     openConnection = conn;
+    connectedTo.innerHTML = conn.peer;
     conn.on("data", (data) => {
       recentMessage.innerHTML = data;
     });
   });
 
-  const pid = new URL(window.location.href).searchParams.get("pid");
-  if (pid) {
-    connect(pid);
-    shareUrlCard.style.display = "none";
-  }
-
-  function connect(pid) {
-    const conn = peer.connect(pid);
-    conn.on("open", () => {
-      console.log("open");
-      openConnection = conn;
-      connectedTo.innerHTML = conn.id;
-      connectedTo.classList.remove("bg-gray-800");
-      connectedTo.classList.add("bg-green-200");
-    });
-  }
-
   sendButton.addEventListener("click", (e) => {
     const msg = sendMessage.value;
     if (openConnection) openConnection.send(msg);
+    sendMessage.value = "";
   });
 }
 
