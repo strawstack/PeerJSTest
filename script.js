@@ -1,7 +1,7 @@
 function main() {
   const qs = (s) => document.querySelector(s);
 
-  const baseUrl = "file:///C:/Users/rhsha/Desktop/repo/3-peerjsTest/index.html";
+  const baseUrl = "https://strawstack.github.io/PeerJSTest";
 
   const yourPeerIdElement = qs(".your-peer-id");
   const shareUrlCard = qs(".share-url-card");
